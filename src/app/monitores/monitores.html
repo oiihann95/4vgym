@@ -34,7 +34,10 @@
             @for (monitor of monitoresVisibles; track monitor.id) {
             <div class="col-12 col-md-4">
 
-                <app-card-monitor [monitor]="monitor"></app-card-monitor>
+                <app-card-monitor
+                    [monitor]="monitor"
+                    (eliminarMonitor)="eliminarMonitor($event)">
+                </app-card-monitor>
 
             </div>
             }

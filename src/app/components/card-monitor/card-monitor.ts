@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Monitor } from '../../models/Monitors';
 
 @Component({
@@ -9,4 +9,9 @@ import { Monitor } from '../../models/Monitors';
 })
 export class CardMonitor {
   @Input({ required: true }) monitor!: Monitor;
+  @Output() eliminarMonitor = new EventEmitter<number>();
+
+  solicitarEliminar(): void {
+    this.eliminarMonitor.emit(this.monitor.id);
+  }
 }

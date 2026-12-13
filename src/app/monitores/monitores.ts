@@ -56,6 +56,25 @@ export class Monitores implements OnInit {
     }
   }
 
+  eliminarMonitor(id: number): void {
+    this.monitorService.delete(id).subscribe({
+      next: () => {
+        this.monitores = this.monitores.filter((monitor) => monitor.id !== id);
+        const totalFiltrado = this.obtenerMonitoresFiltrados().length;
+        const ultimaPaginaInicio = Math.max(
+          0,
+          Math.floor((totalFiltrado - 1) / this.monitoresPorPagina) * this.monitoresPorPagina
+        );
+        this.indiceInicio = Math.min(this.indiceInicio, ultimaPaginaInicio);
+        this.actualizarMonitoresVisibles();
+        this.changeDetector.markForCheck();
+      },
+      error: (error: unknown) => {
+        console.error(`No se pudo eliminar el monitor ${id}.`, error);
+      },
+    });
+  }
+
   get puedeIrAnterior(): boolean {
     return this.indiceInicio > 0;
   }
