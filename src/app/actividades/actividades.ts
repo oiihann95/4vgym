@@ -130,5 +130,16 @@ export class Actividades {
     this.changeDetector.markForCheck();
   }
 
-  
+  eliminarActividad(actividad: Actividad): void {
+    this.activityService.delete(actividad.id).subscribe({
+      next: () => {
+        this.activities = this.activities.filter(item => item.id !== actividad.id);
+        this.loadActivitiesByDate(this.fecha);
+        this.changeDetector.markForCheck();
+      },
+      error: (error: unknown) => {
+        console.error('No se pudo eliminar la actividad.', error);
+      },
+    });
+  }
 }

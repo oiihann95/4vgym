@@ -33,7 +33,8 @@
                     <div class="col-10">
                         @if (horario.actividades.length > 0) {
                         @for (actividad of horario.actividades; track actividad.id) {
-                        <app-card-actividad [actividad]="actividad" class="d-block mb-1"></app-card-actividad>
+                        <app-card-actividad [actividad]="actividad" class="d-block mb-1"
+                            (actividadEliminada)="eliminarActividad($event)"></app-card-actividad>
                         }
                         } @else {
                         <app-card-actividad

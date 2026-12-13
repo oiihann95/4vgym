@@ -14,7 +14,7 @@ describe('Actividades', () => {
       imports: [Actividades],
       providers: [{
         provide: ActivityService,
-        useValue: { getAll: () => of([]), create: () => of(null) },
+        useValue: { getAll: () => of([]), create: () => of(null), delete: () => of(void 0) },
       }],
     }).compileComponents();
 
@@ -49,5 +49,24 @@ describe('Actividades', () => {
 
     expect(component.activities).toContain(actividad);
     expect(component.horarios[0].actividades).toContain(actividad);
+  });
+
+  it('deletes an activity and removes it from the selected day schedule', () => {
+    component.fecha = new Date(2026, 11, 15);
+    const actividad = new Actividad(
+      3,
+      new ActivityType(3, 'Yoga', 1),
+      [1],
+      '2026-12-15T10:30:00',
+      '2026-12-15T13:30:00',
+    );
+    component.activities = [actividad];
+    component.loadActivitiesByDate(component.fecha);
+
+    component.eliminarActividad(actividad);
+
+    expect(component.activities).toEqual([]);
+    expect(component.activitiesDay).toEqual([]);
+    expect(component.horarios[0].actividades).toEqual([]);
   });
 });

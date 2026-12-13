@@ -87,4 +87,21 @@ describe('CardActividad', () => {
 
     expect(fixture.nativeElement.textContent).toContain('Monitor uno');
   });
+
+  it('emits the activity to delete when its trash button is clicked', () => {
+    const actividad = {
+      id: 1,
+      activity_type: new ActivityType(1, 'Yoga', 1),
+      monitors_id: [1],
+      date_start: '2026-12-15T10:10:00',
+      date_end: '2026-12-15T11:11:30',
+    };
+    const emitSpy = vi.spyOn(component.actividadEliminada, 'emit');
+    fixture.componentRef.setInput('actividad', actividad);
+    fixture.detectChanges();
+
+    fixture.nativeElement.querySelector('[aria-label="Eliminar actividad"]').click();
+
+    expect(emitSpy).toHaveBeenCalledWith(actividad);
+  });
 });

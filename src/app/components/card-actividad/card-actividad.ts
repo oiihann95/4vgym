@@ -25,6 +25,7 @@ export class CardActividad {
   @Input() fechaInicio = '';
   @Input() fechaFin = '';
   @Output() actividadCreada = new EventEmitter<Actividad>();
+  @Output() actividadEliminada = new EventEmitter<Actividad>();
 
   private _actividad: Actividad | null = null;
 
