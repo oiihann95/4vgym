@@ -1,59 +1,60 @@
-# 4vgym
+# 4VGym
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.1.
+Aplicación web para gestionar las actividades y los monitores de un gimnasio. Está desarrollada con Angular y utiliza una API REST local de prueba implementada con Express.
 
-## Development server
+## Entorno de desarrollo
 
-To start a local development server, run:
+### Requisitos
 
-```bash
-ng serve
-```
+- Node.js y npm.
+- Un navegador.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### Instalación y ejecución
 
-## Code scaffolding
+1. Instala las dependencias desde la raíz del proyecto:
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+   npm install
+ 
 
-```bash
-ng generate component component-name
-```
+2. Inicia la API mock en una terminal:
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+   
+   node mock-api/server.js
+   
 
-```bash
-ng generate --help
-```
+   La API queda disponible en `http://localhost:3000`.
 
-## Building
+3. Inicia Angular en otra terminal:
 
-To build the project run:
+   ```bash
+   ng serve
+   ```
 
-```bash
-ng build
-```
+   Abre `http://localhost:4200`. La aplicación se recarga automáticamente al modificar el código.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+La API de prueba carga los datos de `mock-api/mock-data/`. Los cambios de actividades se guardan en `activities.json`; los datos de monitores se mantienen en memoria y se reinician al volver a iniciar el servidor.
 
-## Running unit tests
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Estructura de Angular
 
-```bash
-ng test
-```
+- `src/app/app.ts`: componente raíz; incluye la cabecera, el pie de página y el punto de salida de las rutas.
+- `src/app/app.routes.ts`: rutas de actividades y monitores.
+- `src/app/actividades/`: vista de calendario y actividades.
+- `src/app/monitores/`: vista, búsqueda y paginación de monitores.
+- `src/app/components/`: componentes reutilizables para tarjetas, formularios, calendario, cabecera y pie.
+- `src/app/services/`: comunicación HTTP con la API.
+- `src/app/models/`: modelos de actividades, tipos de actividad y monitores.
+- `mock-api/`: servidor Express, rutas REST y datos de prueba.
 
-## Running end-to-end tests
+## Instrucciones para continuar el desarrollo
 
-For end-to-end (e2e) testing, run:
+### Pendiente: editar actividades
 
-```bash
-ng e2e
-```
+La tarjeta de actividad ya muestra el botón de edición, y `ActivityService` y la API mock disponen de una operación `PUT`. Falta conectar la interfaz:
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
 
-## Additional Resources
+### Pendiente: editar monitores
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+La tarjeta de monitor ya muestra el botón de edición, y `MonitorService` y la API mock disponen de una operación `PUT`. Falta conectar la interfaz:
+
+
