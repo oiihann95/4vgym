@@ -1,4 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { of } from 'rxjs';
+import { Actividad } from '../models/Actividad';
+import { ActivityType } from '../models/ActivityType';
+import { ActivityService } from '../services/activity';
 import { Actividades } from './actividades';
 
 describe('Actividades', () => {
@@ -8,6 +12,10 @@ describe('Actividades', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Actividades],
+      providers: [{
+        provide: ActivityService,
+        useValue: { getAll: () => of([]), create: () => of(null) },
+      }],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Actividades);
@@ -25,5 +33,21 @@ describe('Actividades', () => {
     component.sumarDia();
 
     expect(component.fecha).toEqual(new Date(2027, 0, 1));
+  });
+
+  it('adds a newly created activity to the selected day schedule', () => {
+    component.fecha = new Date(2026, 11, 15);
+    const actividad = new Actividad(
+      3,
+      new ActivityType(3, 'Yoga', 1),
+      [1],
+      '2026-12-15T10:30:00',
+      '2026-12-15T13:30:00',
+    );
+
+    component.actividadCreada(actividad);
+
+    expect(component.activities).toContain(actividad);
+    expect(component.horarios[0].actividades).toContain(actividad);
   });
 });

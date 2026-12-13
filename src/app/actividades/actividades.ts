@@ -1,6 +1,6 @@
 import { DatePipe, registerLocaleData } from '@angular/common';
 import localeEs from '@angular/common/locales/es';
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { Calendario } from '../components/calendario/calendario';
 import { CardActividad } from '../components/card-actividad/card-actividad';
 import { Actividad } from '../models/Actividad';
@@ -21,7 +21,10 @@ type Horario = {
 })
 export class Actividades {
 
-  constructor(private activityService: ActivityService) { }
+  constructor(
+    private activityService: ActivityService,
+    private changeDetector: ChangeDetectorRef,
+  ) { }
 
   fecha = new Date();
   activities: Actividad[] = [];
@@ -35,16 +38,18 @@ export class Actividades {
 
   ngOnInit(): void {
 
-    this.activityService.getAll()
-      .subscribe(data => {
-
+      this.activityService.getAll().subscribe({
+        next: (data) => {
         this.activities = data;
-
         this.loadActivitiesByDate(this.fecha);
-
+          this.changeDetector.markForCheck();
+        },
+        error: (error: unknown) => {
+          console.error('No se pudieron cargar las actividades.', error);
+        },
       });
-
   }
+
   loadActivitiesByDate(selectedDate: Date): void {
 
     this.activitiesDay = this.activities.filter(activity => (
@@ -109,6 +114,21 @@ export class Actividades {
     this.loadActivitiesByDate(this.fecha);
   }
 
+  fechaHora(fecha: Date, hora: string): string {
+    const [horas, minutos] = hora.split(':').map(Number);
+    const fechaActividad = new Date(fecha);
+    fechaActividad.setHours(horas, minutos, 0, 0);
+
+    const dosDigitos = (valor: number) => String(valor).padStart(2, '0');
+    return `${fechaActividad.getFullYear()}-${dosDigitos(fechaActividad.getMonth() + 1)}-${dosDigitos(fechaActividad.getDate())}`
+      + `T${dosDigitos(fechaActividad.getHours())}:${dosDigitos(fechaActividad.getMinutes())}:00`;
+  }
+
+  actividadCreada(actividad: Actividad): void {
+    this.activities = [...this.activities, actividad];
+    this.loadActivitiesByDate(this.fecha);
+    this.changeDetector.markForCheck();
+  }
 
   
 }

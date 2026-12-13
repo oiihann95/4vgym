@@ -43,7 +43,7 @@ describe('Monitores', () => {
 
   it('filters monitors and resets to the first page', () => {
     component.siguiente();
-    const input = fixture.nativeElement.querySelector('input[type="search"]') as HTMLInputElement;
+    const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
     input.value = 'monitor 2';
     input.dispatchEvent(new Event('input'));
     fixture.detectChanges();

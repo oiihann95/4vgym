@@ -6,26 +6,36 @@
             <div class="mb-4">
                 <select class="form-select" formControlName="tipoActividad">
                     <option value="">Tipo Actividad</option>
-                    <option value="1">Actividad 1</option>
-                    <option value="2">Actividad 2</option>
+                    @for (activity of tiposActividad; track activity.id) {
+                    <option [value]="activity.id">{{ activity.name }}</option>
+                    }
+
                 </select>
             </div>
 
             <div class="mb-4">
                 <select class="form-select" formControlName="monitor1">
                     <option value="">Monitor 1</option>
-                    <option value="1">Juan</option>
-                    <option value="2">Pedro</option>
+                    @for (monitor of monitores; track monitor.id) {
+                    <option [value]="monitor.id">{{ monitor.name }}</option>
+                    }
                 </select>
             </div>
 
+            @if (necesitaDosMonitores) {
             <div class="mb-5">
                 <select class="form-select" formControlName="monitorN">
                     <option value="">Monitor N</option>
-                    <option value="1">Ana</option>
-                    <option value="2">María</option>
+                    @for (monitor of monitores; track monitor.id) {
+                    <option [value]="monitor.id">{{ monitor.name }}</option>
+                    }
                 </select>
             </div>
+            }
+
+            @if (mensajeError) {
+            <div class="alert alert-danger" role="alert">{{ mensajeError }}</div>
+            }
 
             <div class="d-flex justify-content-center gap-4">
                 <button type="button" class="btn btn-danger px-4" (click)="guardar()">

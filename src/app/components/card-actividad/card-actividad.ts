@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, Input } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, Output } from '@angular/core';
 import { Actividad } from '../../models/Actividad';
 import { ActivityType } from '../../models/ActivityType';
 import { Monitor } from '../../models/Monitors';
@@ -22,6 +22,9 @@ export class CardActividad {
 
   monitores: Monitor[] = [];
   tipoActividad: ActivityType | null = null;
+  @Input() fechaInicio = '';
+  @Input() fechaFin = '';
+  @Output() actividadCreada = new EventEmitter<Actividad>();
 
   private _actividad: Actividad | null = null;
 

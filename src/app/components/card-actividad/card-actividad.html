@@ -37,7 +37,12 @@
             <img src="anadir.svg" alt="anadir" width="28">
         </button>
         @if (mostrarModal) {
-        <app-formulario-actividad (cerrarForm)="cerrarModal()"></app-formulario-actividad>
+        <app-formulario-actividad
+            [fechaInicio]="fechaInicio"
+            [fechaFin]="fechaFin"
+            (actividadCreada)="actividadCreada.emit($event)"
+            (cerrarForm)="cerrarModal()">
+        </app-formulario-actividad>
         }
     </div>
     }

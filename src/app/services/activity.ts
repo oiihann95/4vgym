@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
-import { Actividad } from '../models/Actividad';
+import { Actividad, NuevaActividad } from '../models/Actividad';
 
 @Injectable({
     providedIn: 'root'
@@ -20,7 +20,7 @@ export class ActivityService {
         );
     }
 
-    create(activity: Actividad): Observable<Actividad> {
+    create(activity: NuevaActividad): Observable<Actividad> {
         return this.http.post<Actividad>(
             this.apiUrl,
             activity

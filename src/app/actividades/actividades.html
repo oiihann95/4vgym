@@ -36,7 +36,12 @@
                         <app-card-actividad [actividad]="actividad" class="d-block mb-1"></app-card-actividad>
                         }
                         } @else {
-                        <app-card-actividad [actividad]="null"></app-card-actividad>
+                        <app-card-actividad
+                            [actividad]="null"
+                            [fechaInicio]="fechaHora(fecha, horario.inicio)"
+                            [fechaFin]="fechaHora(fecha, horario.fin)"
+                            (actividadCreada)="actividadCreada($event)">
+                        </app-card-actividad>
                         }
                     </div>
 

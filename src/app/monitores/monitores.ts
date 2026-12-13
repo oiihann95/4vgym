@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { CardMonitor } from '../components/card-monitor/card-monitor';
 import { MonitorService } from '../services/monitor';
 import { Monitor } from '../models/Monitors';
@@ -14,7 +14,10 @@ export class Monitores implements OnInit {
   private terminoBusqueda = '';
   private indiceInicio = 0;
 
-  constructor(private monitorService: MonitorService) { }
+  constructor(
+    private monitorService: MonitorService,
+    private changeDetector: ChangeDetectorRef,
+  ) { }
 
   monitores: Monitor[] = [];
   monitoresVisibles: Monitor[] = [];
@@ -24,6 +27,7 @@ export class Monitores implements OnInit {
       next: (monitores) => {
         this.monitores = monitores;
         this.actualizarMonitoresVisibles();
+        this.changeDetector.markForCheck();
       },
       error: (error: unknown) => {
         console.error('No se pudieron cargar los monitores.', error);
