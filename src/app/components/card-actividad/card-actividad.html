@@ -33,9 +33,12 @@
     } @else {
     <div class="card-body d-flex justify-content-center">
         <h3>FREE</h3>
-        <button class="btn p-0 border-0">
+        <button class="btn p-0 border-0" (click)="abrirModal()">
             <img src="anadir.svg" alt="anadir" width="28">
         </button>
+        @if (mostrarModal) {
+        <app-formulario-actividad (cerrarForm)="cerrarModal()"></app-formulario-actividad>
+        }
     </div>
     }
 </div>

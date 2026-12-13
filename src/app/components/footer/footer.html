@@ -2,13 +2,13 @@
     <nav class="navbar p-0">
         <div class="d-flex w-100">
 
-            <a routerLink="/Actividades" class="nav-link w-50 text-center py-2" [class.seleccionado]="actividadesActiva"
+            <a routerLink="/actividades" class="nav-link w-50 text-center py-2" [class.seleccionado]="actividadesActiva"
                 (click)="seleccionarSeccion('actividades')">
                 <i class="bi bi-calendar-check-fill"></i>
                 <span>Actividades</span>
             </a>
 
-            <a routerLink="/Monitores" class="nav-link w-50 text-center py-2" [class.seleccionado]="monitoresActivo"
+            <a routerLink="/monitores" class="nav-link w-50 text-center py-2" [class.seleccionado]="monitoresActivo"
                 (click)="seleccionarSeccion('monitores')">
                 <i class="bi bi-person-fill"></i>
                 <span>Monitores</span>

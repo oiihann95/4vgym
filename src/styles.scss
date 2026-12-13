@@ -7,3 +7,9 @@
 $color-rojo : #D25B5B;
 $fondo-oscuro: #D9D9D9;
 $color-letra-gris: #6B6B6B;
+
+@media (max-width: 767.98px) {
+    body {
+        padding-bottom: 4.5rem;
+    }
+}

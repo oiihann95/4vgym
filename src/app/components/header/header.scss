@@ -16,3 +16,14 @@ header {
         height: 90px;
     }
 }
+
+@media (max-width: 767.98px) {
+    header h1 {
+        font-size: clamp(2rem, 8vw, 3.5rem);
+    }
+
+    header img {
+        width: clamp(48px, 9vw, 64px);
+        height: auto;
+    }
+}

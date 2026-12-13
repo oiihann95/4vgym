@@ -4,9 +4,10 @@ import { ActivityType } from '../../models/ActivityType';
 import { Monitor } from '../../models/Monitors';
 import { ActivityTypeService } from '../../services/activity-type';
 import { MonitorService } from '../../services/monitor';
+import { FormularioActividad } from '../formulario-actividad/formulario-actividad';
 
 @Component({
-  imports: [],
+  imports: [FormularioActividad],
   selector: 'app-card-actividad',
   styleUrl: './card-actividad.scss',
   templateUrl: './card-actividad.html',
@@ -80,5 +81,16 @@ export class CardActividad {
 
   get actividad(): Actividad | null {
     return this._actividad;
+  }
+
+
+  mostrarModal = false;
+
+  abrirModal() {
+    this.mostrarModal = true;
+  }
+
+  cerrarModal() {
+    this.mostrarModal = false;
   }
 }

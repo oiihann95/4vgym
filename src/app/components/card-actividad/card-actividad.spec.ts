@@ -1,11 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of, Subject } from 'rxjs';
+import { ActivityType } from '../../models/ActivityType';
+import { Monitor } from '../../models/Monitors';
+import { ActivityTypeService } from '../../services/activity-type';
+import { MonitorService } from '../../services/monitor';
 import { CardActividad } from './card-actividad';
-import { ActivityTypeService } from '../services/activity-type';
-import { MonitorService } from '../services/monitor';
-import { Actividad } from '../models/Actividad';
-import { ActivityType } from '../models/ActivityType';
-import { Monitor } from '../models/Monitors';
 
 describe('CardActividad', () => {
   let component: CardActividad;

@@ -1,0 +1,44 @@
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background-color: rgba(0, 0, 0, 0.3);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1050;
+}
+
+.modal-container {
+    background-color: #f2f2f2;
+    border-radius: 8px;
+    padding: 40px;
+    width: 400px;
+}
+
+.form-select {
+    background-color: #dcdcdc;
+    border: none;
+    text-align: center;
+}
+
+.btn-danger {
+    min-width: 90px;
+    border-radius: 25px;
+    background-color: #d96b6b;
+    border-color: #d96b6b;
+}
+
+@media (max-width: 575.98px) {
+    .modal-container {
+        width: calc(100vw - 2rem);
+        max-height: calc(100vh - 2rem);
+        overflow-y: auto;
+        padding: 1.25rem;
+    }
+}
