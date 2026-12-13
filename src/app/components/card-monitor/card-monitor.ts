@@ -14,4 +14,6 @@ export class CardMonitor {
   solicitarEliminar(): void {
     this.eliminarMonitor.emit(this.monitor.id);
   }
+
+  
 }

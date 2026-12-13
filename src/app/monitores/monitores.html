@@ -2,7 +2,7 @@
 
     <div class="row align-items-center mb-4">
 
-        
+
         <div class="row align-items-center mb-4">
             <div class="col">
                 <div class="input-group">
@@ -15,9 +15,24 @@
             </div>
 
             <div class=" col-auto">
-                <button class="btn p-0 border-0 bg-transparent">
-                    <img src="anadir.svg" alt="Añadir" width="45">
+                <button class="btn p-0 border-0 bg-transparent" (click)="abrirModal()">
+                    <img src=" anadir.svg" alt="Añadir" width="45">
                 </button>
+
+                @if (mostrarModal) {
+
+                <div class="popup-overlay">
+                    <div class="popup-content">
+
+                        <app-formulario-monitor (monitorCreado)="agregarMonitor($event)" (cerrarForm)="cerrarModal()">
+                        </app-formulario-monitor>
+
+                    </div>
+                </div>
+                }
+
+
+
             </div>
         </div>
     </div>
@@ -34,9 +49,7 @@
             @for (monitor of monitoresVisibles; track monitor.id) {
             <div class="col-12 col-md-4">
 
-                <app-card-monitor
-                    [monitor]="monitor"
-                    (eliminarMonitor)="eliminarMonitor($event)">
+                <app-card-monitor [monitor]="monitor" (eliminarMonitor)="eliminarMonitor($event)">
                 </app-card-monitor>
 
             </div>

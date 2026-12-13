@@ -1,10 +1,11 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { CardMonitor } from '../components/card-monitor/card-monitor';
-import { MonitorService } from '../services/monitor';
 import { Monitor } from '../models/Monitors';
+import { MonitorService } from '../services/monitor';
+import { FormularioMonitor } from '../components/formulario-monitor/formulario-monitor';
 
 @Component({
-  imports: [CardMonitor],
+  imports: [CardMonitor, FormularioMonitor],
   selector: 'app-monitores',
   styleUrl: './monitores.scss',
   templateUrl: './monitores.html',
@@ -75,6 +76,21 @@ export class Monitores implements OnInit {
     });
   }
 
+  agregarMonitor(monitor: Monitor): void {
+    this.monitores = [...this.monitores, monitor];
+
+    const coincideConBusqueda = [monitor.name]
+      .some((name) => name.toLocaleLowerCase().includes(this.terminoBusqueda));
+    if (coincideConBusqueda) {
+      const totalFiltrado = this.obtenerMonitoresFiltrados().length;
+      this.indiceInicio = Math.floor((totalFiltrado - 1) / this.monitoresPorPagina)
+        * this.monitoresPorPagina;
+    }
+
+    this.actualizarMonitoresVisibles();
+    this.changeDetector.markForCheck();
+  }
+
   get puedeIrAnterior(): boolean {
     return this.indiceInicio > 0;
   }
@@ -99,5 +115,16 @@ export class Monitores implements OnInit {
       this.indiceInicio,
       this.indiceInicio + this.monitoresPorPagina
     );
+  }
+
+
+  mostrarModal = false;
+
+  abrirModal() {
+    this.mostrarModal = true;
+  }
+
+  cerrarModal() {
+    this.mostrarModal = false;
   }
 }

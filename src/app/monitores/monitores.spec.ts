@@ -71,4 +71,13 @@ describe('Monitores', () => {
     expect(component.monitoresVisibles.map((monitor) => monitor.id)).toEqual([1, 2, 3]);
     expect(component.puedeIrSiguiente).toBe(false);
   });
+
+  it('adds a created monitor and shows the page containing it', () => {
+    const monitorNuevo = new Monitor(6, 'Nuevo monitor', 'nuevo@test.com', '612345678', '');
+
+    component.agregarMonitor(monitorNuevo);
+
+    expect(component.monitores).toContain(monitorNuevo);
+    expect(component.monitoresVisibles.map((monitor) => monitor.id)).toEqual([4, 5, 6]);
+  });
 });

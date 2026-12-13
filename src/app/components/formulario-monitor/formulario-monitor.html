@@ -1,1 +1,43 @@
-<p>formulario-monitor works!</p>
+<div class="text-center p-4">
+
+    <div class="mb-4">
+        <img src="monitor.svg" alt="Usuario" width="70">
+
+        <button type="button" class="btn btn-sm p-0 ms-2 border-0 bg-transparent">
+            <img src="anadir.svg" alt="Añadir imagen" width="16">
+        </button>
+    </div>
+
+    <form [formGroup]="formulario" (ngSubmit)="guardarMonitor()">
+
+        <div class="mb-3">
+            <input type="text" class="form-control" placeholder="Nombre" formControlName="nombre">
+        </div>
+
+        <div class="mb-3">
+            <input type="email" class="form-control" placeholder="Email" formControlName="email">
+        </div>
+
+        <div class="mb-4">
+            <input type="tel" class="form-control" placeholder="Teléfono" formControlName="telefono">
+        </div>
+
+        @if (mensajeError) {
+        <div class="alert alert-danger" role="alert">{{ mensajeError }}</div>
+        }
+
+        <div class="d-flex justify-content-center gap-3">
+
+            <button type="submit" class="btn btn-danger px-4">
+                ACEPTAR
+            </button>
+
+            <button type="button" class="btn btn-danger px-4" (click)="cerrar()">
+                CANCELAR
+            </button>
+
+        </div>
+
+    </form>
+
+</div>

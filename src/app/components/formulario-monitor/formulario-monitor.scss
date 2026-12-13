@@ -1,0 +1,22 @@
+.form-control {
+    background-color: #e8e8e8;
+    border: none;
+    border-radius: 4px;
+}
+
+.form-control:focus {
+    box-shadow: none;
+    border: 1px solid #d85c5c;
+}
+
+.btn-danger {
+    background-color: #d85c5c;
+    border: none;
+    min-width: 110px;
+    font-size: 0.85rem;
+}
+
+.btn-danger:hover {
+    background-color: #c74a4a;
+}
+
