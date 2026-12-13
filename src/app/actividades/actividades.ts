@@ -1,8 +1,8 @@
 import { DatePipe, registerLocaleData } from '@angular/common';
 import localeEs from '@angular/common/locales/es';
 import { Component } from '@angular/core';
-import { Calendario } from '../calendario/calendario';
-import { CardActividad } from '../card-actividad/card-actividad';
+import { Calendario } from '../components/calendario/calendario';
+import { CardActividad } from '../components/card-actividad/card-actividad';
 import { Actividad } from '../models/Actividad';
 import { ActivityService } from '../services/activity';
 registerLocaleData(localeEs);

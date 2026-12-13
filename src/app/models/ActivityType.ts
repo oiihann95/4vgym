@@ -8,4 +8,5 @@ export class ActivityType {
         this.name = name;
         this.numberMonitors = numberMonitors;
     }
+
 }

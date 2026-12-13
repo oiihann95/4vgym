@@ -1,25 +1,33 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { of } from 'rxjs';
+import { of, Subject } from 'rxjs';
 import { CardActividad } from './card-actividad';
+import { ActivityTypeService } from '../services/activity-type';
 import { MonitorService } from '../services/monitor';
 import { Actividad } from '../models/Actividad';
 import { ActivityType } from '../models/ActivityType';
+import { Monitor } from '../models/Monitors';
 
 describe('CardActividad', () => {
   let component: CardActividad;
   let fixture: ComponentFixture<CardActividad>;
+  let monitorResponse: Subject<Monitor[]> | null = null;
   const monitores = [
     { id: 1, name: 'Monitor uno', email: '', phone: '', photo: '' },
     { id: 2, name: 'Monitor dos', email: '', phone: '', photo: '' },
   ];
 
   beforeEach(async () => {
+    monitorResponse = null;
     await TestBed.configureTestingModule({
       imports: [CardActividad],
       providers: [
         {
           provide: MonitorService,
-          useValue: { getAll: () => of(monitores) },
+          useValue: { getAll: () => monitorResponse ?? of(monitores) },
+        },
+        {
+          provide: ActivityTypeService,
+          useValue: { getAll: () => of([new ActivityType(1, 'Yoga', 1)]) },
         },
       ],
     }).compileComponents();
@@ -62,5 +70,22 @@ describe('CardActividad', () => {
     fixture.detectChanges();
 
     expect(component.monitores).toEqual([monitores[1]]);
+  });
+
+  it('updates the card when monitors load asynchronously', async () => {
+    monitorResponse = new Subject<Monitor[]>();
+    fixture.componentRef.setInput('actividad', {
+      id: 1,
+      activity_type: new ActivityType(1, 'Yoga', 1),
+      monitors_id: [1],
+      date_start: '2026-12-15T10:10:00',
+      date_end: '2026-12-15T11:11:30',
+    });
+
+    fixture.detectChanges();
+    monitorResponse.next(monitores);
+    await fixture.whenStable();
+
+    expect(fixture.nativeElement.textContent).toContain('Monitor uno');
   });
 });

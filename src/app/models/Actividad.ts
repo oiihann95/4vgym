@@ -2,8 +2,10 @@ import { ActivityType } from "./ActivityType";
 export class Actividad {
     id!: number;
     activity_type!: ActivityType;
+    activity_type_id?: number;
     monitors_id?: (number | string)[];
     monitorsId?: (number | string)[];
+
     date_start!: string;
     date_end!: string;
 

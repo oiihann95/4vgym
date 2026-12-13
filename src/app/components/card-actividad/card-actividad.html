@@ -10,12 +10,12 @@
 
             <div class="col-3 text-center">
                 <img src="monitor.svg" alt="Monitor" width="28">
-                <p class="small mb-0 mt-1">{{ monitores[1]?.name ?? '' }}</p>
+                <p class="small mb-0 mt-1">{{ monitores[1]?.name ?? 'Sin monitor' }}</p>
             </div>
 
             <div class="col-3 text-center">
                 <img src="activity.svg" alt="Actividad" width="28">
-                <p class="small mb-0 mt-1">{{ actividad?.activity_type?.name ?? 'Sin actividad' }}</p>
+                <p class="small mb-0 mt-1">{{ tipoActividad?.name ?? 'Sin actividad' }}</p>
             </div>
 
             <div class="col-3 d-flex flex-column align-items-end gap-2">
