@@ -1,1 +1,54 @@
-<p>obaobvaoib</p>
+<div class="container py-4">
+
+    <div class="row align-items-center mb-4">
+
+        
+        <div class="row align-items-center mb-4">
+            <div class="col">
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0">
+                        <img src="buscar.svg" alt="Buscar" width="16">
+                    </span>
+                    <input type="text" class="form-control border-start-0" placeholder="Buscar contacto"
+                        (input)="buscar($event)">
+                </div>
+            </div>
+
+            <div class=" col-auto">
+                <button class="btn p-0 border-0 bg-transparent">
+                    <img src="anadir.svg" alt="Añadir" width="45">
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex align-items-center">
+
+        <button class="btn p-0 border-0 bg-transparent me-3" (click)="anterior()" [disabled]="!puedeIrAnterior"
+            aria-label="Monitores anteriores">
+
+            <img src="flecha2.svg" alt="Anterior">
+        </button>
+
+        <div class="row flex-grow-1 g-3">
+            @for (monitor of monitoresVisibles; track monitor.id) {
+            <div class="col-12 col-md-4">
+
+                <app-card-monitor [monitor]="monitor"></app-card-monitor>
+
+            </div>
+            }
+            @empty {
+            <p class="col-12 text-center text-muted mb-0">No se encontraron monitores.</p>
+            }
+        </div>
+
+        <button class="btn p-0 border-0 bg-transparent ms-3" (click)="siguiente()" [disabled]="!puedeIrSiguiente"
+            aria-label="Monitores siguientes">
+
+            <img src="flecha1.svg" alt="Siguiente">
+        </button>
+
+    </div>
+
+</div>

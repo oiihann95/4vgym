@@ -1,9 +1,80 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { CardMonitor } from '../components/card-monitor/card-monitor';
+import { MonitorService } from '../services/monitor';
+import { Monitor } from '../models/Monitors';
 
 @Component({
-  imports: [],
+  imports: [CardMonitor],
   selector: 'app-monitores',
   styleUrl: './monitores.scss',
   templateUrl: './monitores.html',
 })
-export class Monitores {}
+export class Monitores implements OnInit {
+  private readonly monitoresPorPagina = 3;
+  private terminoBusqueda = '';
+  private indiceInicio = 0;
+
+  constructor(private monitorService: MonitorService) { }
+
+  monitores: Monitor[] = [];
+  monitoresVisibles: Monitor[] = [];
+
+  ngOnInit(): void {
+    this.monitorService.getAll().subscribe({
+      next: (monitores) => {
+        this.monitores = monitores;
+        this.actualizarMonitoresVisibles();
+      },
+      error: (error: unknown) => {
+        console.error('No se pudieron cargar los monitores.', error);
+      },
+    });
+  }
+
+  buscar(event: Event): void {
+    this.terminoBusqueda = (event.target as HTMLInputElement).value
+      .trim()
+      .toLocaleLowerCase();
+    this.indiceInicio = 0;
+    this.actualizarMonitoresVisibles();
+  }
+
+  anterior(): void {
+    this.indiceInicio = Math.max(0, this.indiceInicio - this.monitoresPorPagina);
+    this.actualizarMonitoresVisibles();
+  }
+
+  siguiente(): void {
+    const monitoresFiltrados = this.obtenerMonitoresFiltrados();
+    if (this.indiceInicio + this.monitoresPorPagina < monitoresFiltrados.length) {
+      this.indiceInicio += this.monitoresPorPagina;
+      this.actualizarMonitoresVisibles();
+    }
+  }
+
+  get puedeIrAnterior(): boolean {
+    return this.indiceInicio > 0;
+  }
+
+  get puedeIrSiguiente(): boolean {
+    return this.indiceInicio + this.monitoresPorPagina < this.obtenerMonitoresFiltrados().length;
+  }
+
+  private obtenerMonitoresFiltrados(): Monitor[] {
+    if (!this.terminoBusqueda) {
+      return this.monitores;
+    }
+
+    return this.monitores.filter((monitor) =>
+      [monitor.name, monitor.email, monitor.phone]
+        .some((dato) => dato.toLocaleLowerCase().includes(this.terminoBusqueda))
+    );
+  }
+
+  private actualizarMonitoresVisibles(): void {
+    this.monitoresVisibles = this.obtenerMonitoresFiltrados().slice(
+      this.indiceInicio,
+      this.indiceInicio + this.monitoresPorPagina
+    );
+  }
+}

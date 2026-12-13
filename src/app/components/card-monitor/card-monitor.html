@@ -1,0 +1,27 @@
+<div class="card border-0 bg-light text-center h-100">
+    <div class="card-body">
+
+        <div class="d-flex justify-content-between mb-2">
+            <button class="btn btn-sm p-0" type="button" aria-label="Eliminar monitor">
+                <img src="trash.svg" alt="" width="16">
+            </button>
+            <button class="btn btn-sm p-0" type="button" aria-label="Editar monitor">
+                <img src="edit.svg" alt="" width="16">
+            </button>
+        </div>
+
+        <img src="monitor.svg" alt="" width="50" class="mb-2">
+
+        <div class="small fw-semibold">
+            {{ monitor.name }}
+        </div>
+
+        <div class="small text-muted">
+            {{ monitor.email }}
+        </div>
+
+        <div class="small mt-2">
+            {{ monitor.phone }}
+        </div>
+    </div>
+</div>
