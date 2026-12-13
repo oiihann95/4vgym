@@ -1,0 +1,41 @@
+<div class="card shadow-sm rounded-3" [class.bg-success-subtle]="!actividad" [class.border-success]="!actividad">
+    @if (actividad) {
+    <div class="card-body py-2 px-3">
+        <div class="row align-items-center">
+
+            <div class="col-3 text-center">
+                <img src="monitor.svg" alt="Monitor" width="28">
+                <p class="small mb-0 mt-1">{{ monitores[0]?.name ?? 'Sin monitor' }}</p>
+            </div>
+
+            <div class="col-3 text-center">
+                <img src="monitor.svg" alt="Monitor" width="28">
+                <p class="small mb-0 mt-1">{{ monitores[1]?.name ?? '' }}</p>
+            </div>
+
+            <div class="col-3 text-center">
+                <img src="activity.svg" alt="Actividad" width="28">
+                <p class="small mb-0 mt-1">{{ actividad?.activity_type?.name ?? 'Sin actividad' }}</p>
+            </div>
+
+            <div class="col-3 d-flex flex-column align-items-end gap-2">
+                <button class="btn p-0 border-0">
+                    <img src="trash.svg" alt="Eliminar" width="18">
+                </button>
+
+                <button class="btn p-0 border-0">
+                    <img src="edit.svg" alt="Editar" width="18">
+                </button>
+            </div>
+
+        </div>
+    </div>
+    } @else {
+    <div class="card-body d-flex justify-content-center">
+        <h3>FREE</h3>
+        <button class="btn p-0 border-0">
+            <img src="anadir.svg" alt="anadir" width="28">
+        </button>
+    </div>
+    }
+</div>

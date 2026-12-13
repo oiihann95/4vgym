@@ -1,0 +1,22 @@
+@use "../../styles.scss" as *;
+
+footer {
+    background-color: $fondo-oscuro;
+
+
+
+
+    a {
+        color: $color-letra-gris;
+        font-family: monospace;
+        font-size: 48px;
+        font-weight: normal;
+        letter-spacing: 2px;
+    }
+
+    .seleccionado {
+        border-top: 10px solid $color-rojo;
+        color: $color-rojo;
+    }
+
+}

@@ -1,0 +1,21 @@
+[
+    {
+        "id": 1,
+        "activity_type_id": 1,
+        "monitors_id": [
+            1,
+            2
+        ],
+        "date_start": "2026-12-15T10:10:00",
+        "date_end": "2026-12-15T11:11:30"
+    },
+    {
+        "id": 2,
+        "activity_type_id": 2,
+        "monitors_id": [
+            2
+        ],
+        "date_start": "2026-12-15T18:17:30",
+        "date_end": "2026-12-15T19:19:00"
+    }
+]

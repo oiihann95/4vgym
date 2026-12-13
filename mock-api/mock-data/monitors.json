@@ -1,0 +1,16 @@
+[
+    {
+        "id": 1,
+        "name": "Miguel Goyena",
+        "email": "miguel@cuatrovientos.org",
+        "phone": "654767676",
+        "photo": "foto1.jpg"
+    },
+    {
+        "id": 2,
+        "name": "Amaia López",
+        "email": "amaia@cuatrovientos.org",
+        "phone": "612345678",
+        "photo": "foto2.jpg"
+    }
+]

@@ -1,0 +1,61 @@
+<div class="card p-3 shadow-sm calendario">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+
+        <button class="btn btn-outline-secondary" type="button" (click)="mesAnterior()">
+            < 
+        </button>
+
+        <h5 class="m-0">{{ meses[mes] }} {{ anio }}</h5>
+
+        <button class="btn btn-outline-secondary" type="button" (click)="mesSiguiente()">
+            >
+        </button>
+
+    </div>
+
+
+    <table class="table table-bordered text-center">
+
+        <thead>
+            <tr>
+                @for (dia of diasSemana; track dia) {
+                <th>{{ dia }}</th>
+                }
+            </tr>
+        </thead>
+
+        <tbody>
+            @for (semana of obtenerSemanas(); track $index) {
+            <tr>
+                @for (dia of semana; track $index) {
+                <td>
+                    @if (dia !== null) {
+                    <button type="button" class="btn w-100"
+                        [class.btn-primary]="fechaTemporal?.getDate() === dia && fechaTemporal?.getMonth() === mes && fechaTemporal?.getFullYear() === anio"
+                        [class.btn-light]="!(fechaTemporal?.getDate() === dia && fechaTemporal?.getMonth() === mes && fechaTemporal?.getFullYear() === anio)"
+                        (click)="seleccionarDia(dia)">
+                        {{ dia }}
+                    </button>
+                    }
+                </td>
+                }
+            </tr>
+            }
+        </tbody>
+
+    </table>
+
+    <div class="d-flex justify-content-between mt-3">
+
+        <button type="button" class="btn btn-outline-secondary" (click)="cancelar()">
+            Cancelar
+        </button>
+
+        <button type="button" class="btn btn-primary" [disabled]="!fechaTemporal" (click)="aplicar()">
+            Aplicar
+        </button>
+
+    </div>
+
+</div>

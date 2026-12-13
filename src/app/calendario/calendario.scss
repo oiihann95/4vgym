@@ -1,0 +1,21 @@
+.calendario {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.calendario table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+.calendario th,
+.calendario td {
+    padding: 0.25rem;
+}
+
+.calendario td .btn {
+    aspect-ratio: 1;
+    padding: 0;
+    display: grid;
+    place-items: center;
+}

@@ -1,0 +1,17 @@
+[
+    {
+        "id": 1,
+        "name": "BodyPump",
+        "numberMonitors": 2
+    },
+    {
+        "id": 2,
+        "name": "Spinning",
+        "numberMonitors": 1
+    },
+    {
+        "id": 3,
+        "name": "Yoga",
+        "numberMonitors": 1
+    }
+]

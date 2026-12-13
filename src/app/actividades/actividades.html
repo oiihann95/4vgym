@@ -1,0 +1,51 @@
+<div class="container-fluid">
+    <div class="row">
+
+        <div class="col-3">
+            <div class="p-3">
+                <app-calendario (fechaChange)="recibirFecha($event)">
+                </app-calendario>
+            </div>
+        </div>
+
+        <div class="col-6">
+            <div class="text-center p-3">
+                <h2>
+                    <img src="flecha2.svg" alt="anterior" (click)="restarDia()" class="flecha">
+                    {{ fecha | date:'d MMMM y':'':'es'}}
+                    <img src="flecha1.svg" alt="siguiente" (click)="sumarDia()" class="flecha">
+                </h2>
+            </div>
+
+            <div class="container-fluid">
+
+                @for (horario of horarios; track horario.inicio) {
+
+                <div class="row g-0 mb-1">
+
+
+                    <div class="col-2 d-flex flex-column justify-content-between py-1">
+                        <small>{{ horario.inicio }}</small>
+                        <small>{{ horario.fin }}</small>
+                    </div>
+
+
+                    <div class="col-10">
+                        @if (horario.actividades.length > 0) {
+                        @for (actividad of horario.actividades; track actividad.id) {
+                        <app-card-actividad [actividad]="actividad" class="d-block mb-1"></app-card-actividad>
+                        }
+                        } @else {
+                        <app-card-actividad [actividad]="null"></app-card-actividad>
+                        }
+                    </div>
+
+                </div>
+
+                }
+
+            </div>
+        </div>
+
+    </div>
+</div>

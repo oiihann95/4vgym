@@ -1,0 +1,18 @@
+@use "../../styles.scss" as *;
+
+header {
+    background-color: $fondo-oscuro;
+
+    h1 {
+        color: $color-rojo;
+        font-family: monospace;
+        font-size: 70px;
+        font-weight: normal;
+        letter-spacing: 2px;
+    }
+
+    img {
+        width: 90px;
+        height: 90px;
+    }
+}
